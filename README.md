@@ -29,10 +29,16 @@ Este repo ensina IAs e ferramentas de automação a usar as APIs PagBank via Pag
 
 ## Instalar como Agent Skill ([skills.sh](https://skills.sh))
 
+[![skills.sh](https://img.shields.io/badge/skills.sh-pagbank--connect-0a0a0a)](https://skills.sh/pbintegracoes/pagbank-agent-skills)
+
+Página no diretório: **[skills.sh/pbintegracoes/pagbank-agent-skills](https://skills.sh/pbintegracoes/pagbank-agent-skills)** · skill: [pagbank-connect](https://skills.sh/pbintegracoes/pagbank-agent-skills/pagbank-connect)
+
 Para Cursor, Claude Code, Codex e outras ferramentas compatíveis com [Agent Skills](https://agentskills.io):
 
 ```bash
 npx skills add pbintegracoes/pagbank-agent-skills
+# ou só o skill:
+npx skills add pbintegracoes/pagbank-agent-skills --skill pagbank-connect
 ```
 
 O skill `pagbank-connect` inclui `SKILL.md`, guias em `references/` e JSONs em `examples/` — tudo autocontido na pasta instalada.
