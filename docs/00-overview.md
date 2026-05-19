@@ -64,19 +64,28 @@ Estas regras aplicam-se ao **corpo JSON**, não a headers HTTP:
 
 - Chamada direta a `api.pagseguro.com` com Bearer da Connect Key
 
-## Fora do escopo deste MVP
+## v2 — endpoints adicionais
 
-- Payment links (`checkouts`)
-- 3D Secure (`ws-sdk`)
-- Splits e custódia
+| Tópico | Documentação |
+|--------|--------------|
+| Credenciais (env, Snyk) | [09-security-credentials.md](09-security-credentials.md) |
+| Payment link (checkout) | [10-checkout-payment-link.md](10-checkout-payment-link.md) |
+| 3D Secure | [11-3ds.md](11-3ds.md) |
+| Taxas / parcelas | [12-fees-calculate.md](12-fees-calculate.md) |
+| Recorrência | [13-recurring.md](13-recurring.md) · integrações (opcional): [14-recurring-integrations.md](14-recurring-integrations.md) |
+| Split (divisão de pagamento) | [15-split.md](15-split.md) |
+
+Índice completo: [references/ws-endpoints.md](../references/ws-endpoints.md).
+
+## Fora do escopo
+
+- Liberação avançada de custódia além do básico (ver [15-split.md](15-split.md) + doc PagBank)
 - Envio Fácil (`/ef/*`)
 - Reembolsos
-- OAuth de onboarding
-- Recorrência
 
 ## Próximos passos
 
-1. [Connect Key](01-connect-key.md)
+1. [Connect Key](01-connect-key.md) · [Segurança](09-security-credentials.md)
 2. [Sandbox](02-sandbox.md)
 3. [Headers HTTP](03-headers.md)
 

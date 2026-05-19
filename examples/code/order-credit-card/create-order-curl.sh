@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Defina ENCRYPTED_CARD com o token retornado por PagSeguro.encryptCard
-CONNECT_KEY="${CONNECT_KEY:-CONSANDBOX_YOUR_KEY_HERE}"
+CONNECT_KEY="${PAGBANK_CONNECT_KEY:-${CONNECT_KEY:?Defina PAGBANK_CONNECT_KEY}}"
 ENCRYPTED_CARD="${ENCRYPTED_CARD:?Defina ENCRYPTED_CARD}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 

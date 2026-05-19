@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CONNECT_KEY = process.env.PAGBANK_CONNECT_KEY ?? 'CONSANDBOX_YOUR_KEY_HERE';
+const CONNECT_KEY = process.env.PAGBANK_CONNECT_KEY ?? (() => { throw new Error('Defina PAGBANK_CONNECT_KEY'); })();
 const ENCRYPTED_CARD = process.env.ENCRYPTED_CARD;
 if (!ENCRYPTED_CARD) {
   console.error('Defina ENCRYPTED_CARD (token do PagSeguro.encryptCard)');

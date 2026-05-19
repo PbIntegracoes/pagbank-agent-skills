@@ -1,37 +1,35 @@
-# Exemplos de código
+# Exemplos de código HTTP
 
-Substitua `CONSANDBOX_YOUR_KEY_HERE` ou defina:
+## Credenciais (obrigatório)
 
-```bash
-export PAGBANK_CONNECT_KEY="CONSANDBOX..."
-```
-
-## Python
-
-Requer `requests`:
+Defina a Connect Key **apenas** no ambiente — nunca no repositório:
 
 ```bash
-pip install requests
-python examples/code/connect-info/request.py
-python examples/code/order-pix/request.py
+export PAGBANK_CONNECT_KEY='sua-key-de-pbintegracoes.com'
 ```
 
-## Node
+Guia: [docs/09-security-credentials.md](../../docs/09-security-credentials.md).
 
-Node 18+ (`fetch` nativo):
+## Pastas
+
+| Pasta | Endpoint |
+|-------|----------|
+| [connect-info/](connect-info/) | `GET connect/connectInfo` |
+| [order-pix/](order-pix/) | `POST connect/ws/orders` (PIX) |
+| [order-boleto/](order-boleto/) | `POST connect/ws/orders` (boleto) |
+| [order-credit-card/](order-credit-card/) | public-keys + pedido cartão |
+| [checkout/](checkout/) | `POST connect/ws/checkouts` |
+| [fees-calculate/](fees-calculate/) | `GET charges/fees/calculate` |
+| [3ds/](3ds/) | `POST ws-sdk/checkout-sdk/sessions` |
+| [recurring/](recurring/) | pedidos INITIAL/SUBSEQUENT |
+
+## Uso
 
 ```bash
-node examples/code/connect-info/request.mjs
-node examples/code/order-pix/request.mjs
+export PAGBANK_CONNECT_KEY='...'
+./examples/code/connect-info/curl.sh
+./examples/code/order-pix/curl.sh
+./examples/code/checkout/curl.sh
 ```
 
-## curl
-
-```bash
-chmod +x examples/code/*/curl.sh
-CONNECT_KEY="CONSANDBOX..." ./examples/code/connect-info/curl.sh
-```
-
-## Cartão de crédito
-
-Ver [order-credit-card/README.md](order-credit-card/README.md) — encrypt no browser, pedido no servidor.
+Python: `pip install -r requirements.txt` onde aplicável.

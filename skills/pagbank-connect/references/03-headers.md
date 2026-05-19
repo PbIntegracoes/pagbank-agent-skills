@@ -30,13 +30,17 @@ Para integrações geradas por IA, use `Platform: AI`.
 
 ## Exemplo
 
+Use a Connect Key **somente** via variável de ambiente (nunca hardcode):
+
 ```http
 POST /pspro/v7/connect/ws/orders HTTP/1.1
 Host: ws.pbintegracoes.com
-Authorization: Bearer CONSANDBOX_YOUR_KEY_HERE
+Authorization: Bearer ${PAGBANK_CONNECT_KEY}
 Content-Type: application/json
 Platform: AI
 ```
+
+Ver [09-security-credentials.md](09-security-credentials.md).
 
 ## O que não é header
 

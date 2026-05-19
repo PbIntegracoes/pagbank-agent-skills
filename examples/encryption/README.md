@@ -27,7 +27,7 @@ Contrato em alto nível:
 3. RSA PKCS#1 v1.5 com a `public_key` → Base64
 4. `POST connect/ws/orders` com `charges[].payment_method.card.encrypted`
 
-Portar para C#, Java, etc.: use o repo n8n como especificação; valide em sandbox com Connect Key `CONSANDBOX`.
+Portar para C#, Java, etc.: use o repo n8n como especificação; valide em sandbox com `PAGBANK_CONNECT_KEY` (key obtida em pbintegracoes.com/connect/sandbox).
 
 ## PCI
 

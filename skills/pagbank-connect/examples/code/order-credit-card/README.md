@@ -6,7 +6,7 @@ Estes scripts cobrem **public-keys** e **criar pedido** depois que você já tem
 
 | Cenário | Onde ler |
 |---------|----------|
-| Web / produção (recomendado) | SDK browser — [references/05-order-credit-card.md](../../references/05-order-credit-card.md) (Opção A) |
+| Web / produção (recomendado) | SDK browser — [docs/05-order-credit-card.md](../../../docs/05-order-credit-card.md) (Opção A) |
 | Servidor, n8n, desktop | [examples/encryption/README.md](../../encryption/README.md) e [PagBank-n8n](https://github.com/r-martins/PagBank-n8n) (`lib/pagbank/pagseguro-n8n-compatible.js`) |
 
 Apps desktop: prefira **WebView + SDK** ou **iframe** para PCI; ver doc acima.

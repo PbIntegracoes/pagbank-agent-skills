@@ -12,7 +12,7 @@ Este repo ensina IAs e ferramentas de automação a usar as APIs PagBank via Pag
 | Pasta | Conteúdo |
 |-------|----------|
 | [`AGENTS.md`](AGENTS.md) | Instruções curtas para agentes de IA |
-| [`docs/`](docs/) | Guias numerados 00–08 (leia nesta ordem) |
+| [`docs/`](docs/) | Guias 00–13 (MVP + checkout, 3DS, taxas, recorrência, segurança) |
 | [`examples/requests/`](examples/requests/) | Payloads JSON de exemplo |
 | [`examples/notifications/`](examples/notifications/) | Webhooks recebidos do PagBank |
 | [`examples/code/`](examples/code/) | Snippets curl, Python e Node |

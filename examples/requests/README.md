@@ -1,23 +1,35 @@
-# Exemplos de requisição
+# Payloads JSON de exemplo
 
-Estes JSON são a **fonte de verdade** para montar bodies de pedido. Agentes de IA devem copiar/adaptar estes arquivos (não inventar payload só a partir de `docs/`).
+Copie e adapte antes de `POST connect/ws/*`. **Não incluem credenciais.**
 
-Base URL: `https://ws.pbintegracoes.com/pspro/v7/`
+## Pedidos (orders)
 
-`POST connect/ws/orders` retorna **HTTP 201** em sucesso.
+| Arquivo | Uso |
+|---------|-----|
+| [order-pix.json](order-pix.json) | PIX |
+| [order-boleto.json](order-boleto.json) | Boleto |
+| [order-credit-card.json](order-credit-card.json) | Cartão (campo `encrypted`) |
+| [public-keys.json](public-keys.json) | Chave RSA para criptografar cartão |
+| [order-recurring-initial.json](order-recurring-initial.json) | Assinatura — 1ª cobrança |
+| [order-recurring-subsequent.json](order-recurring-subsequent.json) | Assinatura — renovação |
+
+## Payment link (checkouts)
+
+| Arquivo | Uso |
+|---------|-----|
+| [checkout.json](checkout.json) | Link PIX + cartão |
+| [checkout-recurring.json](checkout-recurring.json) | Link com plano recorrente |
+
+## Query (GET)
+
+| Arquivo | Uso |
+|---------|-----|
+| [fees-calculate.query.md](fees-calculate.query.md) | Parâmetros de `charges/fees/calculate` |
 
 ## Sandbox
 
-Quando a Connect Key começa com `CONSANDBOX`, a API usa automaticamente o ambiente sandbox do PagBank. Pedidos sandbox só existem na API — não aparecem no painel PagBank.
+Com Connect Key de sandbox (prefixo documentado em [02-sandbox.md](../../docs/02-sandbox.md)), a API usa ambiente de testes. Pedidos sandbox **não aparecem no painel PagBank**.
 
-## Arquivos
+## Autenticação
 
-| Arquivo | Operação |
-|---------|----------|
-| `connect-info.json` | Resposta exemplo de validação (referência) |
-| `order-pix.json` | Body para pedido PIX |
-| `order-credit-card.json` | Body para pedido cartão (após `encryptCard`) |
-| `public-keys.json` | Body para criar chave pública |
-| `order-boleto.json` | Body para pedido boleto |
-
-Substitua `CONSANDBOX_YOUR_KEY_HERE` pela sua Connect Key. Não commite chaves reais.
+`Authorization: Bearer $PAGBANK_CONNECT_KEY` — ver [09-security-credentials.md](../../docs/09-security-credentials.md).

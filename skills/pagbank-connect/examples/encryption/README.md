@@ -8,7 +8,7 @@ O PagBank exige `card.encrypted` no pedido. Este diretório resume **onde** impl
 - `PagSeguro.encryptCard({ publicKey, holder, number, expMonth, expYear, securityCode })`
 - Apps nativos: **WebView** com página que carrega o SDK, ou **iframe**/checkout — o app principal não deve ler PAN/CVV em texto claro
 
-Ver [references/05-order-credit-card.md](../../references/05-order-credit-card.md).
+Ver [docs/05-order-credit-card.md](../../docs/05-order-credit-card.md).
 
 ## Caminho server-side / automação (referência open source)
 

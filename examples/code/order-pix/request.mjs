@@ -1,13 +1,13 @@
 /**
  * Cria pedido PIX. Body: examples/requests/order-pix.json
- * PAGBANK_CONNECT_KEY=CONSANDBOX_... node request.mjs
+ * PAGBANK_CONNECT_KEY=... node request.mjs
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CONNECT_KEY = process.env.PAGBANK_CONNECT_KEY ?? 'CONSANDBOX_YOUR_KEY_HERE';
+const CONNECT_KEY = process.env.PAGBANK_CONNECT_KEY ?? (() => { throw new Error('Defina PAGBANK_CONNECT_KEY'); })();
 const BASE_URL = 'https://ws.pbintegracoes.com/pspro/v7';
 
 const body = JSON.parse(

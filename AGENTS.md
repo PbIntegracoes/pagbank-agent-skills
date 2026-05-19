@@ -27,6 +27,7 @@ Opcional: [`examples/code/`](examples/code/) para clientes HTTP prontos.
 9. **`notification_urls`:** array com **uma única URL** (máx. 100 caracteres).
 10. **Não use** token PagBank nem chave `PUB...` no header `Authorization` — só Connect Key `CON...`.
 11. **`POST connect/ws/orders` com sucesso = HTTP 201** — não é erro; não exija `status === 200` no POST de pedido.
+12. **Credenciais:** use `PAGBANK_CONNECT_KEY` do ambiente — **nunca** hardcode, commite ou cole keys em chat/código. Ver [docs/09-security-credentials.md](docs/09-security-credentials.md).
 
 ## Ordem de leitura
 
@@ -38,8 +39,10 @@ Opcional: [`examples/code/`](examples/code/) para clientes HTTP prontos.
 6. [docs/04-order-pix.md](docs/04-order-pix.md) · [05-order-credit-card.md](docs/05-order-credit-card.md) · [06-order-boleto.md](docs/06-order-boleto.md)
 7. [docs/07-webhooks.md](docs/07-webhooks.md)
 8. [docs/08-errors.md](docs/08-errors.md)
+9. [docs/09-security-credentials.md](docs/09-security-credentials.md)
+10. [docs/10-checkout-payment-link.md](docs/10-checkout-payment-link.md) · [11-3ds](docs/11-3ds.md) · [12-fees-calculate](docs/12-fees-calculate.md) · [13-recurring](docs/13-recurring.md) · [15-split](docs/15-split.md)
 
-## Referência rápida de endpoints (MVP)
+## Referência rápida de endpoints
 
 | Operação | Método | Path | HTTP sucesso |
 |----------|--------|------|--------------|
@@ -47,8 +50,12 @@ Opcional: [`examples/code/`](examples/code/) para clientes HTTP prontos.
 | Criar chave pública (cartão) | POST | `connect/ws/public-keys` | 200 ou 201 |
 | Criar pedido | POST | `connect/ws/orders` | **201** |
 | Consultar pedido | GET | `connect/ws/orders/{orderId}` | 200 |
+| Payment link | POST | `connect/ws/checkouts` | **201** |
+| Parcelas/taxas | GET | `connect/ws/charges/fees/calculate` | 200 |
+| Sessão 3DS | POST | `connect/ws-sdk/checkout-sdk/sessions` | 200 |
+| Consultar split | GET | `connect/ws/splits/{splitId}` | 200 |
 
-Detalhes: [references/ws-endpoints.md](references/ws-endpoints.md)
+Detalhes: [references/ws-endpoints.md](references/ws-endpoints.md) — sandbox split: host `internal.sandbox.api.pagseguro.com` sem auth ([15-split](docs/15-split.md)).
 
 ## Exemplos de código
 

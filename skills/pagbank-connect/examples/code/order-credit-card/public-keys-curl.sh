@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-CONNECT_KEY="${CONNECT_KEY:-CONSANDBOX_YOUR_KEY_HERE}"
+CONNECT_KEY="${PAGBANK_CONNECT_KEY:-${CONNECT_KEY:?Defina PAGBANK_CONNECT_KEY}}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 curl -sS -X POST \

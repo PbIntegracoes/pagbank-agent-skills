@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Valida Connect Key — substitua pela sua key sandbox ou produção
-CONNECT_KEY="${CONNECT_KEY:-CONSANDBOX_YOUR_KEY_HERE}"
+CONNECT_KEY="${PAGBANK_CONNECT_KEY:-${CONNECT_KEY:?Defina PAGBANK_CONNECT_KEY}}"
 
 curl -sS -X GET \
   "https://ws.pbintegracoes.com/pspro/v7/connect/connectInfo" \

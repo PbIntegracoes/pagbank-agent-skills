@@ -62,4 +62,4 @@ app.post('/webhook/pagbank', express.json(), (req, res) => {
 GET connect/ws/orders/{orderId}
 ```
 
-Ver [ws-endpoints.md](ws-endpoints.md).
+Ver [references/ws-endpoints.md](../references/ws-endpoints.md).

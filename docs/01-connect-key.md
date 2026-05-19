@@ -18,7 +18,7 @@ A **Connect Key** é um token de 40 caracteres que identifica sua integração e
 
 **Endpoint:** `GET connect/connectInfo`
 
-**Headers:** veja [03-headers.md](03-headers.md)
+**Headers:** veja [03-headers.md](03-headers.md). **Nunca** commite a key — [09-security-credentials.md](09-security-credentials.md).
 
 ### Resposta — campo `status`
 

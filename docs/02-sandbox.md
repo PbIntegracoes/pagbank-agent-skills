@@ -8,11 +8,11 @@ Obtenha uma key de sandbox em [pbintegracoes.com/connect/sandbox](https://pbinte
 
 Não é necessário enviar parâmetros extras na URL — basta usar a Connect Key `CONSANDBOX` no header `Authorization`.
 
-Exemplo:
+Exemplo (key só via ambiente — ver [09-security-credentials.md](09-security-credentials.md)):
 
 ```
 POST https://ws.pbintegracoes.com/pspro/v7/connect/ws/orders
-Authorization: Bearer CONSANDBOX...
+Authorization: Bearer ${PAGBANK_CONNECT_KEY}
 ```
 
 ## Pedidos não aparecem no painel PagBank
@@ -46,6 +46,16 @@ Consulte a central de ajuda PagBank Integrações para números de cartão de te
 3. `POST connect/ws/orders` com `charges[].payment_method.card.encrypted`
 
 Ver [05-order-credit-card.md](05-order-credit-card.md).
+
+## Split (divisão de pagamento)
+
+Após pagamento com split, o link `rel: SPLIT` na charge aponta para `https://sandbox.api.pagseguro.com/splits/SPLI_...`, mas **essa URL não funciona** em testes.
+
+- Consulta: troque o host para **`internal.sandbox.api.pagseguro.com`** (mesmo path `SPLI_...`).
+- **Sem** header `Authorization` nessa consulta direta em sandbox.
+- Em produção: `GET connect/ws/splits/{splitId}` com Connect Key.
+
+Detalhes: [15-split.md](15-split.md) · [Como testar Split (ajuda)](https://ajuda.pbintegracoes.com/hc/pt-br/articles/41646134633741-Como-testar-Split-Divis%C3%A3o-de-pagamento?utm_source=github-agent-skills&utm_content=docs-sandbox-split&utm_medium=link).
 
 ## Validar ambiente
 

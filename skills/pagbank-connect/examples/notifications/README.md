@@ -14,4 +14,4 @@ O PagBank envia `POST` para a URL configurada em `notification_urls` com o pedid
 
 E-mails de exemplo foram sanitizados para `cliente@exemplo.test`.
 
-Ver [references/07-webhooks.md](../../references/07-webhooks.md).
+Ver [docs/07-webhooks.md](../../docs/07-webhooks.md).
